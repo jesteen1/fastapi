@@ -146,12 +146,14 @@ def asking(datas:prompt):
     data=askai(datas.prompt)
     #print(data)
     datas=data.get("choices")
-    print(datas[0]["message"]["content"])
+    #print(datas[0]["message"]["content"])
     return {"message":datas[0]["message"]["content"]}
    except APIError,APIStatusError :
        print("{e}response error or limit ")
+       return {"message":"response-failed-api-error"} 
    except TypeError:
        print("the request was failed due to heavy load")
+       return {"message":"response-failed"} 
 @app.get("/")
 def root():
     return  {"message":"hellow FastAPI"}
