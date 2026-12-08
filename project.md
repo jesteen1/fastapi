@@ -1,0 +1,1 @@
+work on fastapiproject was iam having MONGODB_URI ,nvedia_api by using connection url and model api key in create fast api in there you need get a usernme,password and check in collection of userlist if it was there filter username ,unqid in vector database take that data alone from db insert into rag system nvedia models also there api key use that give response 

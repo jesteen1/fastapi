@@ -1,0 +1,25 @@
+[project]
+name = "fastapiproject"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "jesteen1", email = "tamilbillons@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "beanie>=2.2.0",
+    "fastapi[standard]>=0.165.2",
+    "motor>=3.7.1",
+    "openai>=3.65.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+fastapiproject = "fastapiproject:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
