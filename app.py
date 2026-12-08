@@ -137,22 +137,26 @@ async def createuser(payload:createuser,status_code=status.HTTP_201_CREATED):
     return {"id":users.id,"email":users.mailid,"status":"sucess"}
 
 
-
-@app.get("/ask")
-def asking():
+class prompt(BaseModel):
+    prompt :str
+@app.post("/ask")
+def asking(datas:prompt):
    try:
-    data=askai("write a about tony stack in twosentence")
+    print(datas.prompt)
+    data=askai(datas.prompt)
+    #print(data)
     datas=data.get("choices")
-    print(type(datas[0]))
-    print(datas[0])
-    return {"answer":data}
-   except APIError as e:
-       print("{e}response error")
+    print(datas[0]["message"]["content"])
+    return {"message":datas[0]["message"]["content"]}
+   except APIError,APIStatusError :
+       print("{e}response error or limit ")
+   except TypeError:
+       print("the request was failed due to heavy load")
 @app.get("/")
 def root():
     return  {"message":"hellow FastAPI"}
 
-
+#completed the ai api  problem it was done post method
 #askai(message)
 
     
